@@ -1,10 +1,11 @@
 ///|
 /// Outer frame shape for generated SVG avatars.
+#derive(Eq, Show)
 pub(all) enum Shape {
   Square
   Rounded
   Circle
-} derive(Eq, Show)
+}
 
 ///|
 fn is_hex_digit(c : Char) -> Bool {
@@ -77,7 +78,8 @@ pub fn svg_for_grid(
   let safe_bg = sanitize_hex(bg, "f4f4f4")
   let mut out = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"\{side}\" height=\"\{side}\" viewBox=\"0 0 \{side} \{side}\">"
   out = out + shape_clip_prefix(shape, side)
-  out = out + "<rect width=\"\{side}\" height=\"\{side}\" fill=\"#\{safe_bg}\"/>"
+  out = out +
+    "<rect width=\"\{side}\" height=\"\{side}\" fill=\"#\{safe_bg}\"/>"
   let mut r = 0
   while r < grid.length() {
     let row = grid[r]

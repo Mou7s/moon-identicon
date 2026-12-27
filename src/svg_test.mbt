@@ -56,3 +56,29 @@ test "cell and margin change the output size" {
   assert_true(svg.contains("width=\"100\""))
   assert_true(svg.contains("height=\"100\""))
 }
+
+///|
+test "shape and custom background are applied safely" {
+  let rounded = @moon-identicon.render_svg(
+    "alice",
+    bg="#102030",
+    shape=@moon-identicon.Shape::Rounded,
+  )
+  assert_true(rounded.contains("fill=\"#102030\""))
+  assert_true(rounded.contains("<clipPath id=\"clip\">"))
+  assert_true(rounded.contains("rx=\""))
+  let circle = @moon-identicon.render_svg(
+    "alice",
+    bg="invalid-color",
+    shape=@moon-identicon.Shape::Circle,
+  )
+  assert_true(circle.contains("fill=\"#f4f4f4\""))
+  assert_true(circle.contains("<circle "))
+}
+
+///|
+test "render_svg supports 7x7 grid size" {
+  let svg = @moon-identicon.render_svg("alice", cell=10, margin=1, grid_size=7)
+  assert_true(svg.contains("width=\"90\""))
+  assert_true(svg.contains("height=\"90\""))
+}

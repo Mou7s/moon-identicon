@@ -1,6 +1,6 @@
 ///|
 /// Outer frame shape for generated SVG avatars.
-#derive(Eq, Show)
+#derive(Eq, Debug)
 pub(all) enum Shape {
   Square
   Rounded

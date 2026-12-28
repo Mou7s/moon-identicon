@@ -11,6 +11,7 @@ fn parse_shape_str(s : String) -> @lib.Shape {
 
 ///|
 /// Render a deterministic identicon SVG for browser/JS callers.
+#export_name("render_identicon")
 pub fn render_identicon(
   text : String,
   cell : Int32,
@@ -31,6 +32,7 @@ pub fn render_identicon(
 
 ///|
 /// Render a deterministic initials avatar SVG for browser/JS callers.
+#export_name("render_initials")
 pub fn render_initials(
   text : String,
   cell : Int32,
@@ -49,18 +51,21 @@ pub fn render_initials(
 
 ///|
 /// Encode an SVG string as a Data URI.
+#export_name("to_data_uri")
 pub fn to_data_uri(svg : String) -> String {
   @lib.to_data_uri(svg)
 }
 
 ///|
 /// Return the 6-digit hex fill colour derived from `text`.
+#export_name("color_hex")
 pub fn color_hex(text : String) -> String {
   @lib.rgb_hex(@lib.color_from_hash(@lib.hash_text(text)))
 }
 
 ///|
 /// Return the 8-digit lowercase hex representation of the 32-bit hash.
+#export_name("hash_hex")
 pub fn hash_hex(text : String) -> String {
   let digits = "0123456789abcdef".to_array()
   let seed = @lib.hash_text(text)

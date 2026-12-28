@@ -3,16 +3,11 @@ import {
   "moon-identicon" @lib,
 }
 
+pkgtype(kind: "foreign_library")
+
 options(
   link: {
     "js": {
-      "exports": [
-        "render_identicon",
-        "render_initials",
-        "to_data_uri",
-        "color_hex",
-        "hash_hex",
-      ],
       "format": "esm",
     },
   },

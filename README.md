@@ -48,11 +48,26 @@ All functions are pure, so the library runs on `wasm`, `wasm-gc`, `js` and
 ## Quick start
 
 ```sh
-moon test            # 27 tests: unit + integration
+moon test            # 37 tests across unit, CLI, boundary & golden vectors
 moon run src/demo    # prints a sample identicon and initials avatar
 moon run src/cli -- alice
-moon run src/cli -- --initials Mou7s
+moon run src/cli -- --initials --shape circle "Alice Smith"
+moon run src/cli -- --grid 7 --shape rounded --bg "#1e1e2e" mou7s > mou7s.svg
+moon run src/cli -- --data-uri mou7s
 ```
+
+CLI options:
+
+| Flag | Description | Default |
+|---|---|---|
+| `--initials` | Render initials avatar instead of identicon | off |
+| `--size <px>` / `--cell <px>` | Cell size in pixels | `40` |
+| `--margin <n>` | Border margin in cells | `1` |
+| `--shape <square\|rounded\|circle>` | Outer frame shape | `square` |
+| `--grid <5\|7>` | Identicon grid size | `5` |
+| `--bg <hex>` | Background hex colour | `f4f4f4` |
+| `--data-uri` | Output `data:image/svg+xml;utf8,...` URI | off |
+| `-h`, `--help` | Show CLI usage | — |
 
 Expected demo summary lines:
 
@@ -103,9 +118,9 @@ let fill = @lib.rgb_hex(@lib.color_from_hash(seed)) // "e2843c"
 - `src/svg.mbt` — SVG rendering, `Shape`, hex colour sanitisation
 - `src/initials.mbt` — multi-word/Unicode initials avatar & XML escaping
 - `src/data_uri.mbt` — SVG Data URI encoding
-- `src/cli/` — command-line entry point
+- `src/cli/` — command-line entry point & whitebox CLI tests
 - `src/demo/` — runnable demo
-- `src/*_test.mbt` — tests (27 cases)
+- `src/*_test.mbt` — tests (37 cases including golden vectors & security tests)
 
 ## Acceptance notes
 
@@ -114,8 +129,8 @@ let fill = @lib.rgb_hex(@lib.color_from_hash(seed)) // "e2843c"
   gravatar). Related sibling packages are generic SVG renderers or image
   codecs, not avatar generators.
 - Reproducible: `moon test` and `moon run src/demo` (see Quick start).
-- CI (`.github/workflows/ci.yml`) runs `moon fmt --check`, `moon build`
-  and `moon test` on every push.
+- CI (`.github/workflows/ci.yml`) runs `moon fmt --check` and a 4-target
+  build/test matrix (`wasm-gc`, `wasm`, `js`, `native`) on every push.
 
 ## License
 

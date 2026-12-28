@@ -7,7 +7,7 @@ test "parse_args defaults for basic input" {
       assert_eq(cfg.cell, 40)
       assert_eq(cfg.margin, 1)
       assert_eq(cfg.grid_size, 5)
-      assert_eq(cfg.shape, @lib.Shape::Square)
+      assert_true(cfg.shape == @lib.Shape::Square)
       assert_eq(cfg.data_uri, false)
     }
     Err(msg) => fail("unexpected error: \{msg}")
@@ -17,8 +17,8 @@ test "parse_args defaults for basic input" {
 ///|
 test "parse_args handles all flags and renders expected output" {
   let args = [
-    "moon-identicon", "--size", "20", "--margin", "0", "--shape", "circle",
-    "--grid", "7", "--bg", "#102030", "--data-uri", "mou7s",
+    "moon-identicon", "--size", "20", "--margin", "0", "--shape", "circle", "--grid",
+    "7", "--bg", "#102030", "--data-uri", "mou7s",
   ]
   match parse_args(args) {
     Ok(cfg) => {

@@ -97,7 +97,8 @@ fn parse_args(args : Array[String]) -> Result[CliConfig, String] {
       i = i + 1
       match parse_non_neg_int(args[i]) {
         Some(v) => margin = v
-        None => return Err("invalid non-negative integer for --margin: \{args[i]}")
+        None =>
+          return Err("invalid non-negative integer for --margin: \{args[i]}")
       }
     } else if a == "--grid" {
       if i + 1 >= args.length() {

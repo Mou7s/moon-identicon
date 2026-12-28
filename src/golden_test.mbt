@@ -72,13 +72,12 @@ test "boundary: unicode, CJK and emoji inputs are deterministic" {
 
 ///|
 test "security: XML and attribute injection attempts are sanitised" {
-  let xss_svg = @moon-identicon.render_svg(
-    "alice",
-    bg="\" onload=\"alert(1)",
-  )
+  let xss_svg = @moon-identicon.render_svg("alice", bg="\" onload=\"alert(1)")
   assert_true(xss_svg.contains("fill=\"#f4f4f4\""))
   assert_true(!xss_svg.contains("onload"))
-  let xss_init = @moon-identicon.render_initials_svg("<script>alert(1)</script>")
+  let xss_init = @moon-identicon.render_initials_svg(
+    "<script>alert(1)</script>",
+  )
   assert_true(!xss_init.contains("<script>"))
   assert_true(xss_init.contains("</svg>"))
 }
@@ -90,5 +89,8 @@ test "clamping: out-of-range grid_size and max_chars fall back cleanly" {
   let large = @moon-identicon.grid_from_hash_sized(42, 99)
   assert_eq(large.length(), 7)
   assert_eq(@moon-identicon.initials_label("Alice Bob Carol", max_chars=0), "A")
-  assert_eq(@moon-identicon.initials_label("Alice Bob Carol", max_chars=9), "AB")
+  assert_eq(
+    @moon-identicon.initials_label("Alice Bob Carol", max_chars=9),
+    "AB",
+  )
 }

@@ -13,34 +13,42 @@ image codecs, but no identicon / deterministic-avatar generator.
 
 1. `hash_text` hashes the Unicode code points of the input (FNV-1a-style,
    32-bit) into a deterministic seed.
-2. `grid_from_hash` turns 15 bits of the seed into a 5×5 bitmap mirrored
-   around the centre column.
+2. `grid_from_hash` / `grid_from_hash_sized` turn bits of the seed into a
+   symmetric 5×5 (default) or 7×7 bitmap mirrored around the centre column.
 3. `color_from_hash` derives an HSL colour (hue 0–359, saturation
    55–75%, lightness 42–72%) and converts it to RGB.
-4. `render_svg` / `render_initials_svg` emit a self-contained SVG.
+4. `render_svg` / `render_initials_svg` emit a self-contained SVG (square,
+   rounded, or circle), and `to_data_uri` / `render_data_uri` encode it as
+   a ready-to-use `data:image/svg+xml;utf8,...` URI.
 
 All functions are pure, so the library runs on `wasm`, `wasm-gc`, `js` and
 `native` targets.
 
 ## API
 
-| Function | Description |
+| Function / Type | Description |
 |---|---|
 | `hash_text(text)` | Deterministic 32-bit hash over Unicode code points |
 | `grid_from_hash(seed)` | 5×5 symmetric bitmap; empty seed still gets one centre cell |
+| `grid_from_hash_sized(seed, size)` | Symmetric 5×5 (`size <= 5`) or 7×7 (`size > 5`) bitmap |
 | `filled_cells(grid)` | Count of turned-on cells |
 | `hsl_to_rgb(h, s, l)` | HSL → RGB; hue wraps, s/l clamped to 0..=100 |
 | `color_from_hash(seed)` | Hash → readable HSL colour → RGB |
 | `rgb_hex((r, g, b))` | Six lowercase hex digits, channels clamped |
-| `svg_for_grid(grid, fill, cell?, margin?)` | SVG for a bitmap and fill colour |
-| `render_svg(text, cell?, margin?)` | Identicon SVG for text |
+| `Shape` | Outer frame shape enum: `Square`, `Rounded`, `Circle` |
+| `svg_for_grid(grid, fill, cell?, margin?, bg?, shape?)` | SVG for a bitmap, fill/background colour, and shape |
+| `render_svg(text, cell?, margin?, bg?, shape?, grid_size?)` | Identicon SVG for text (5×5 by default, optional 7×7) |
 | `initials_of(text)` | First ASCII letter/digit, upper-cased, else `?` |
-| `render_initials_svg(text, cell?, margin?)` | Initials avatar SVG |
+| `initials_label(text, max_chars?)` | Multi-word ASCII initials (`"Alice Smith"` → `"AS"`) or first Unicode/CJK character |
+| `escape_xml(text)` | Escape XML/SVG reserved characters (`&`, `<`, `>`, `"`, `'`) |
+| `render_initials_svg(text, cell?, margin?, shape?, max_chars?)` | Initials avatar SVG with multi-word/Unicode support |
+| `to_data_uri(svg)` | Encode an SVG string as `data:image/svg+xml;utf8,...` |
+| `render_data_uri(text, cell?, margin?, bg?, shape?, grid_size?)` | Render identicon directly as a Data URI |
 
 ## Quick start
 
 ```sh
-moon test            # 18 tests: unit + integration
+moon test            # 27 tests: unit + integration
 moon run src/demo    # prints a sample identicon and initials avatar
 moon run src/cli -- alice
 moon run src/cli -- --initials Mou7s
@@ -64,25 +72,40 @@ moon run src/cli -- alice > alice.svg
 ## Usage
 
 ```moonbit
+// Default 5x5 square identicon
 let svg = @lib.render_svg("alice@example.com")
-let avatar = @lib.render_initials_svg("Mou7s")
 
-// lower-level helpers
-let seed = @lib.hash_text("alice")          // 0x... seed
-let grid = @lib.grid_from_hash(seed)        // Array[Array[Bool]], 5x5
+// 7x7 rounded identicon with a custom dark background
+let rounded = @lib.render_svg(
+  "mou7s",
+  grid_size=7,
+  bg="#1e1e2e",
+  shape=@lib.Shape::Rounded,
+)
+
+// Circular initials avatar (supports multi-word & Unicode/CJK)
+let avatar = @lib.render_initials_svg("Alice Smith", shape=@lib.Shape::Circle)
+
+// Ready-to-embed Data URI for <img src="...">
+let uri = @lib.render_data_uri("alice@example.com")
+
+// Lower-level helpers
+let seed = @lib.hash_text("alice")                  // 0x... seed
+let grid = @lib.grid_from_hash(seed)                // Array[Array[Bool]], 5x5
 let fill = @lib.rgb_hex(@lib.color_from_hash(seed)) // "e2843c"
 ```
 
 ## Layout
 
 - `src/hash.mbt` — deterministic hash
-- `src/grid.mbt` — symmetric 5×5 bitmap
+- `src/grid.mbt` — symmetric 5×5 / 7×7 bitmap
 - `src/color.mbt` — HSL→RGB, hash→colour, hex formatting
-- `src/svg.mbt` — SVG rendering for bitmaps
-- `src/initials.mbt` — initials avatar rendering
+- `src/svg.mbt` — SVG rendering, `Shape`, hex colour sanitisation
+- `src/initials.mbt` — multi-word/Unicode initials avatar & XML escaping
+- `src/data_uri.mbt` — SVG Data URI encoding
 - `src/cli/` — command-line entry point
 - `src/demo/` — runnable demo
-- `src/*_test.mbt` — tests (18 cases)
+- `src/*_test.mbt` — tests (27 cases)
 
 ## Acceptance notes
 

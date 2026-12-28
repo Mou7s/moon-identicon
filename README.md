@@ -1,6 +1,12 @@
 # moon-identicon
 
+[![CI](https://github.com/Mou7s/moon-identicon/actions/workflows/ci.yml/badge.svg)](https://github.com/Mou7s/moon-identicon/actions/workflows/ci.yml)
+[![Deploy Playground](https://github.com/Mou7s/moon-identicon/actions/workflows/pages.yml/badge.svg)](https://mou7s.github.io/moon-identicon/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Deterministic identicon and initials-avatar SVG generator for [MoonBit](https://www.moonbitlang.com/).
+
+**Try it live (compiled from MoonBit → JS ESM):** [https://mou7s.github.io/moon-identicon/](https://mou7s.github.io/moon-identicon/)
 
 Same text in → same avatar out, on every target. No I/O, no RNG, no
 dependencies beyond the standard library.
@@ -8,6 +14,12 @@ dependencies beyond the standard library.
 Built for the **2026 MoonBit Online Open-Source Hackathon** (December
 session). It fills a gap in Mooncakes: the registry has SVG libraries and
 image codecs, but no identicon / deterministic-avatar generator.
+
+## Gallery
+
+| `alice` (5×5 Square) | `mou7s` (7×7 Rounded Dark) | `moonbit` (5×5 Circle) | `"Alice Smith"` (Circle) | `"月兔"` (Rounded CJK) | `"Mou7s"` (Square) |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| ![alice](assets/alice-5x5.svg) | ![mou7s](assets/mou7s-7x7-rounded.svg) | ![moonbit](assets/moonbit-5x5-circle.svg) | ![Alice Smith](assets/initials-as-circle.svg) | ![月兔](assets/initials-zh-rounded.svg) | ![Mou7s](assets/initials-mou7s-square.svg) |
 
 ## How it works
 
@@ -120,6 +132,9 @@ let fill = @lib.rgb_hex(@lib.color_from_hash(seed)) // "e2843c"
 - `src/data_uri.mbt` — SVG Data URI encoding
 - `src/cli/` — command-line entry point & whitebox CLI tests
 - `src/demo/` — runnable demo
+- `src/web/` — MoonBit JS ESM export bridge for browser playground
+- `web/` — zero-dependency interactive Playground UI (deployed to GitHub Pages)
+- `assets/` — generated sample SVG gallery
 - `src/*_test.mbt` — tests (37 cases including golden vectors & security tests)
 
 ## Acceptance notes

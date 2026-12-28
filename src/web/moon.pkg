@@ -1,0 +1,19 @@
+import {
+  "moonbitlang/core/builtin",
+  "moon-identicon" @lib,
+}
+
+options(
+  link: {
+    "js": {
+      "exports": [
+        "render_identicon",
+        "render_initials",
+        "to_data_uri",
+        "color_hex",
+        "hash_hex",
+      ],
+      "format": "esm",
+    },
+  },
+)

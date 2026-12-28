@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  test:
+  format:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,8 +20,20 @@ jobs:
       - name: Check formatting
         run: moon fmt --check
 
-      - name: Build
-        run: moon build
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [wasm-gc, wasm, js, native]
+    steps:
+      - uses: actions/checkout@v4
 
-      - name: Test
-        run: moon test
+      - name: Setup MoonBit
+        uses: hustcer/setup-moonbit@v1
+
+      - name: Build (${{ matrix.target }})
+        run: moon build --target ${{ matrix.target }}
+
+      - name: Test (${{ matrix.target }})
+        run: moon test --target ${{ matrix.target }}

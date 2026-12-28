@@ -1,12 +1,12 @@
 name = "moon-identicon"
 
-version = "0.1.0"
+version = "0.2.0"
 
 license = "MIT"
 
 keywords = [ "identicon", "avatar", "svg", "hash", "gravatar", "moonbit" ]
 
-description = "Deterministic identicon and initials-avatar SVG generator for MoonBit: hash text to a symmetric 5x5 pattern and a contrast-safe colour, pure functions, no platform dependencies."
+description = "Deterministic identicon (5x5/7x7) and initials-avatar SVG/Data-URI generator for MoonBit with CLI and JS ESM playground, pure functions, zero external dependencies."
 
 repository = "https://github.com/Mou7s/moon-identicon"
 

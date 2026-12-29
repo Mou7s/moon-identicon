@@ -1,6 +1,6 @@
 import {
   "moonbitlang/core/builtin",
-  "moon-identicon" @lib,
+  "Mou7s/moon_identicon" @lib,
 }
 
 pkgtype(kind: "executable")

@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/Mou7s/moon-identicon/actions/workflows/ci.yml/badge.svg)](https://github.com/Mou7s/moon-identicon/actions/workflows/ci.yml)
 [![Deploy Playground](https://github.com/Mou7s/moon-identicon/actions/workflows/pages.yml/badge.svg)](https://mou7s.github.io/moon-identicon/)
+[![MoonCakes](https://img.shields.io/badge/mooncakes.io-Mou7s%2Fmoon__identicon-purple)](https://mooncakes.io/docs/Mou7s/moon_identicon)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Deterministic identicon and initials-avatar SVG generator for [MoonBit](https://www.moonbitlang.com/).
@@ -58,6 +59,14 @@ All functions are pure, so the library runs on `wasm`, `wasm-gc`, `js` and
 | `render_data_uri(text, cell?, margin?, bg?, shape?, grid_size?)` | Render identicon directly as a Data URI |
 
 ## Quick start
+
+Install from [mooncakes.io](https://mooncakes.io/docs/Mou7s/moon_identicon):
+
+```sh
+moon add Mou7s/moon_identicon
+```
+
+Or run locally from source:
 
 ```sh
 moon test            # 37 tests across unit, CLI, boundary & golden vectors

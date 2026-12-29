@@ -2,6 +2,12 @@
 
 All notable changes to `moon-identicon` are documented in this file.
 
+## [0.2.1] - 2026-12-29
+
+### Changed
+- Adopted MoonCakes module namespace `Mou7s/moon_identicon` for publishing on `mooncakes.io`.
+- Migrated `Shape` to `#derive(Eq, Debug)` and `src/web` to `pkgtype(kind: "foreign_library")` with `#export_name` attributes for zero warnings on MoonBit `v1.0.0-rc3`.
+
 ## [0.2.0] - 2026-12-28
 
 ### Added

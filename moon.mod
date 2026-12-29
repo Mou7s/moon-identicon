@@ -1,6 +1,6 @@
-name = "moon-identicon"
+name = "Mou7s/moon_identicon"
 
-version = "0.2.0"
+version = "0.2.1"
 
 license = "MIT"
 
